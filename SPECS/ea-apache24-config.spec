@@ -12,7 +12,7 @@ Summary:       Package that installs Apache 2.4 on CentOS 6
 Name:          %{pkg_name}
 Version:       1.0
 # Doing release_prefix this way for Release allows for OBS-proof versioning, See EA-4546 for more details
-%define release_prefix 205
+%define release_prefix 206
 Release: %{release_prefix}%{?dist}.cpanel
 Group:         System Environment/Daemons
 License:       Apache License 2.0
@@ -210,6 +210,11 @@ rm -rf %{buildroot}
 %config %{_sysconfdir}/logrotate.d/apache
 
 %changelog
+* Tue Nov 24 2026 Darren Mobley <darren.mobley@webpros.com> - 1.0-206
+- CPANEL-58657: Guard the /cgi-sys/ea-phpNN PHP CGI wrappers so they run only
+  when dispatched by mod_actions, blocking the status-200 local-redirect smuggle
+  that let arbitrary files execute as PHP outside a vhost's own handler config.
+
 * Wed Aug 05 2026 Dan Muey <daniel.muey@webpros.com> - 1.0-205
 - EA4-294: Improve 428 technical-domain page query string behavior
 

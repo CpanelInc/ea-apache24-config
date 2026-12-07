@@ -191,6 +191,16 @@ RLimitMEM [% main.rlimitmem.item.softrlimitmem %] [% main.rlimitmem.item.maxrlim
     Alias /sys_cpanel /usr/local/cpanel/sys_cpanel/
 
     ScriptAlias /cgi-sys /usr/local/cpanel/cgi-sys/
+
+    # Case CPANEL-58657: restrict the ea-phpNN CGI wrappers to the standard EA4
+    # mod_actions dispatch.
+    <Directory "/usr/local/cpanel/cgi-sys">
+        <Files ~ "^ea-php[0-9]+$">
+            <If "reqenv('REDIRECT_HANDLER') !~ m#^application/x-httpd-ea-php#">
+                Require all denied
+            </If>
+        </Files>
+    </Directory>
 [% IF !skipmailman -%]
     ScriptAlias /mailman /usr/local/cpanel/3rdparty/mailman/cgi-bin/
 [% END -%]
